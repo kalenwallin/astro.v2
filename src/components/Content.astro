@@ -1,5 +1,6 @@
 ---
-import { type Row, type Post } from '../types.ts';
+import EventCard from './EventCard.astro';
+import type { Row, Post } from '../types.ts';
 let { rows } = Astro.props;
 ---
 {rows.map((row: Row ) => (
@@ -12,11 +13,14 @@ let { rows } = Astro.props;
       <div class="swiper-wrapper">
         {row.posts.map((item: Post ) => (
           <div class="swiper-slide">
-            <a href={`/posts/${item.slug}`}>
-              <img src={item.img} />
+            <a class="post-card" href={`/posts/${item.slug}`}>
+              {item.cover && <img src={item.cover} alt="" loading="lazy" />}
+              <span class="post-title">{item.title}</span>
             </a>
           </div>
         ))}
+        {row.upcoming.map((event) => <EventCard event={event} label="Upcoming" />)}
+        {row.past.map((event) => <EventCard event={event} />)}
       </div>
       <div class="swiper-button-next"></div>
       <div class="swiper-button-prev"></div>

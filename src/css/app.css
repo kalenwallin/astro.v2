@@ -717,3 +717,77 @@ img {
 
     }
 }
+
+/* Template:
+ * Content from Portfolio.v3
+ */
+.post-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.post-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 12 / 5;
+    object-fit: cover;
+}
+
+.post-title {
+    display: block;
+    padding-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.netflix-slider .event-slide {
+    height: auto;
+}
+
+.event-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid rgb(39 39 42);
+    background-color: var(--black);
+    color: inherit;
+    line-height: 1.3;
+    text-align: left;
+    text-decoration: none;
+}
+
+.event-date, .event-details, .timeline-when {
+    color: var(--dark-grey);
+    font-size: 0.8rem;
+}
+
+.event-title {
+    font-size: 0.95rem;
+}
+
+.about {
+    max-width: 713px;
+    padding: 0 1rem 2rem 0;
+    line-height: 1.5;
+}
+
+.about ul {
+    padding: 0;
+    list-style: none;
+}
+
+.about li {
+    margin-bottom: 0.5rem;
+}
+
+.about a {
+    color: var(--white);
+}
+
+.timeline-when {
+    display: block;
+}

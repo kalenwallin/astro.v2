@@ -6,6 +6,7 @@ import vercel from "@astrojs/vercel";
 export default defineConfig({
     output: "server",
     adapter: vercel({
-        isr: true,
+        // Pick up new posts from Portfolio.v3 every 5 minutes
+        isr: { expiration: 60 * 5 },
     }),
 });

@@ -43,7 +43,7 @@ tl.to(".svg-line", {
     duration: 0,
 });
 
-imagesLoaded("body", { background: true }, function () {
+imagesLoaded(".hero", { background: true }, function () {
     tl.to(".preloader", {
         opacity: 0,
         duration: 0.6,

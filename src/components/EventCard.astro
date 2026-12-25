@@ -1,0 +1,18 @@
+---
+import type { Event } from '../types';
+
+interface Props {
+  event: Event;
+  label?: string;
+}
+const { event, label } = Astro.props;
+const Tag = event.url ? 'a' : 'div';
+const link = event.url ? { href: event.url, target: '_blank', rel: 'noopener' } : {};
+---
+<div class="swiper-slide event-slide">
+  <Tag class="event-card" {...link}>
+    <span class="event-date">{event.date}{label && ` · ${label}`}</span>
+    <span class="event-title">{event.title}</span>
+    <span class="event-details">{event.details}</span>
+  </Tag>
+</div>

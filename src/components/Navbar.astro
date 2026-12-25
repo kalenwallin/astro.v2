@@ -7,10 +7,15 @@ let { rows } = Astro.props;
     {rows.map((row: Row) => (
         <div class="navbar-icon-container" id={`navbar-icon-${row.order}`}>
             <a href={`#row-${row.order}-container`}>
-                <img class="navbar-icon" src={row.icon} src={`#row-${row.order}`} />
+                <img class="navbar-icon" src={row.icon} alt={row.name} />
             </a>
         </div>
     ))}
+    <div class="navbar-icon-container">
+        <a href="#about-container">
+            <img class="navbar-icon" src="/img/account.svg" alt="About" />
+        </a>
+    </div>
 </div>
 
 <script>

@@ -1,15 +1,12 @@
 interface Config {
-    // Notion enviornment variables
-    NOTION_API_SECRET: string;
-    NOTION_DATABASE_ID: string;
+    // Content from Portfolio.v3
+    FEED_URL: string;
 
     // Portfolio.v2
     V2_LOGO: string;
     V2_ICON: string;
-    V2_NAVBAR_CAREER: string;
-    V2_NAVBAR_WEBSITES: string;
-    V2_NAVBAR_GAMES: string;
-    V2_NAVBAR_MOBILE: string;
+    ROW_ICONS: Record<string, string>;
+    DEFAULT_ROW_ICON: string;
 
     // Portfolio.v3
     V3_BASE_URL: string;
@@ -27,24 +24,27 @@ interface Config {
 }
 
 const config: Config = {
-    // Notion enviornment variables
-    NOTION_API_SECRET: import.meta.env.NOTION_API_SECRET || "",
-    NOTION_DATABASE_ID: import.meta.env.NOTION_DATABASE_ID || "",
+    // Content from Portfolio.v3
+    FEED_URL:
+        import.meta.env.PORTFOLIO_FEED_URL ||
+        "https://kalenwallin.com/api/portfolio",
 
     // Portfolio.v2
     V2_LOGO: "https://i.kalenwallin.com/file/portfoliov2/media/kw.svg",
     V2_ICON: "https://i.kalenwallin.com/file/portfoliov2/media/favicon",
-    V2_NAVBAR_CAREER:
-        "https://i.kalenwallin.com/file/portfoliov2/media/briefcase-outline.png",
-    V2_NAVBAR_WEBSITES:
-        "https://i.kalenwallin.com/file/portfoliov2/media/monitor-dashboard.png",
-    V2_NAVBAR_GAMES:
-        "https://i.kalenwallin.com/file/portfoliov2/media/controller.png",
-    V2_NAVBAR_MOBILE:
-        "https://i.kalenwallin.com/file/portfoliov2/media/cellphone-text.png",
+    // By Portfolio.v3 category id
+    ROW_ICONS: {
+        projects:
+            "https://i.kalenwallin.com/file/portfoliov2/media/monitor-dashboard.png",
+        events: "/img/calendar.svg",
+        work: "https://i.kalenwallin.com/file/portfoliov2/media/briefcase-outline.png",
+        blog: "https://i.kalenwallin.com/file/portfoliov2/media/post.png",
+    },
+    DEFAULT_ROW_ICON:
+        "https://i.kalenwallin.com/file/portfoliov2/media/file-document.png",
 
     // Portfolio.v3
-    V3_BASE_URL: "https://v3.kalenwallin.com/",
+    V3_BASE_URL: "https://kalenwallin.com/",
 
     // Backblaze
     BACKBLAZE_BASE_URL: "https://i.kalenwallin.com/file/portfoliov2",

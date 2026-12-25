@@ -1,0 +1,31 @@
+---
+import type { About } from '../types';
+
+interface Props {
+  about: About;
+}
+const { about } = Astro.props;
+---
+<div class="row-container" id="about-container">
+  <div class="row-icon-title-container">
+    <img src="/img/account.svg" class="row-icon" alt="" />
+    <p class="row-title animate to-slide-left">&MediumSpace;About</p>
+  </div>
+  <div class="about">
+    <p>{about.intro}</p>
+    {about.timeline.map((year) => (<>
+      <h3>{year.year}</h3>
+      <ul>
+        {year.entries.map((entry) => (
+          <li>
+            <span class="timeline-when">{entry.when}</span>
+            {entry.text.map((part) => part.url
+              ? <a href={part.url} target="_blank" rel="noopener">{part.text}</a>
+              : <Fragment>{part.text}</Fragment>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>))}
+  </div>
+</div>

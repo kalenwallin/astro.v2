@@ -10,12 +10,6 @@ Install dependencies
 pnpm install
 ```
 
-Get environment variables from Vercel
-
-```bash
-vercel env pull
-```
-
 Run the dev server
 
 ```bash
