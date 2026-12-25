@@ -22,39 +22,15 @@ let { rows } = Astro.props;
         {row.upcoming.map((event) => <EventCard event={event} label="Upcoming" />)}
         {row.past.map((event) => <EventCard event={event} />)}
       </div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
+      <button type="button" class="carousel-arrow carousel-prev" aria-label={`Previous ${row.name}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
+      </button>
+      <button type="button" class="carousel-arrow carousel-next" aria-label={`Next ${row.name}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+      </button>
     </div>
   </div>
 ))}
 
 <script is:inline src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
-<script is:inline>
-  var swiper = new Swiper('.swiper', {
-    slidesPerView: 1,
-    spaceBetween: 10,
-    slidesPerGroup: 1,
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-    breakpoints: {
-      100: {
-        slidesPerView: 2,
-        spaceBetween: 10,
-      },
-      640: {
-        slidesPerView: 3,
-        spaceBetween: 10,
-      },
-      768: {
-        slidesPerView: 4,
-        spaceBetween: 10,
-      },
-      1024: {
-        slidesPerView: 5,
-        spaceBetween: 10,
-      },
-    }
-  });
-</script>
+<script src="../scripts/carousels.js"></script>

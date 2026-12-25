@@ -1,3 +1,8 @@
+:root {
+    /* Space at both sides of every row on the home page */
+    --row-gutter: 1rem;
+}
+
 /* app.css */
 svg {
     overflow: visible;
@@ -49,27 +54,95 @@ img {
     height: auto;
 }
 
+/* The side padding lets the neighbouring cards show at the edges, under the
+   arrows, so the arrows never cover a card that is fully in view. */
+.netflix-slider .swiper {
+    box-sizing: border-box;
+    padding: 0 var(--row-gutter);
+}
+
 .netflix-slider .swiper-wrapper {
-    padding: 20px 0;
+    padding: 12px 0;
+    box-sizing: border-box;
 }
 
-.netflix-slider .swiper-slide {
-    -webkit-transition: 250ms all;
-    transition: 250ms all;
+.carousel-arrow {
+    display: none;
 }
 
-.netflix-slider .swiper-slide:hover {
-    -webkit-transform: scale(1.2);
-    transform: scale(1.2);
-    z-index: 1;
-}
+/* Keep this query the same as the one in carousels.js. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    :root {
+        --row-gutter: 3.5rem;
+    }
 
-.netflix-slider .swiper-slide:first-child:hover {
-    margin: 0 40px;
-}
+    .netflix-slider .swiper-slide {
+        transition: transform 250ms;
+    }
 
-.netflix-slider .swiper-slide:last-child:hover {
-    margin: 0 -40px;
+    .netflix-slider .swiper-slide:hover {
+        transform: scale(1.08);
+        z-index: 1;
+    }
+
+    .carousel-arrow {
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        z-index: 2;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        width: calc(var(--row-gutter) - 10px);
+        padding: 0;
+        border: 0;
+        background: rgb(20 20 20 / 80%);
+        color: var(--grey);
+        cursor: pointer;
+        transition: 250ms all;
+    }
+
+    .carousel-prev {
+        left: 0;
+    }
+
+    .carousel-next {
+        right: 0;
+    }
+
+    .carousel-arrow svg {
+        width: 2.25rem;
+        height: var(--arrow-height, 100%);
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        transition: 250ms transform;
+    }
+
+    .carousel-arrow:hover {
+        background: rgb(20 20 20 / 90%);
+        color: var(--white);
+    }
+
+    .carousel-arrow:hover svg {
+        transform: scale(1.25);
+    }
+
+    .carousel-arrow:focus-visible {
+        outline: 2px solid var(--white);
+        outline-offset: -2px;
+    }
+
+    /* Nothing further that way */
+    .carousel-arrow.swiper-button-disabled {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Every card already fits */
+    .carousel-arrow.swiper-button-lock {
+        display: none;
+    }
 }
 
 .hero {
@@ -424,7 +497,6 @@ img {
 
 /* Row */
 .row-container {
-    margin-left: 1em;
     padding-top: 100px;
     margin-top: -100px;
 }
@@ -432,6 +504,7 @@ img {
 .row-icon-title-container {
     display: flex;
     align-items: center;
+    padding-left: var(--row-gutter);
 }
 
 .row-icon {
@@ -771,7 +844,7 @@ img {
 
 .about {
     max-width: 713px;
-    padding: 0 1rem 2rem 0;
+    padding: 0 1rem 2rem var(--row-gutter);
     line-height: 1.5;
 }
 
